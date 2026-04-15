@@ -19,6 +19,14 @@ describe("Codex Module", () => {
 			it("should return gpt-5.2-codex for gpt-5.2-codex-xhigh", () => {
 				expect(getModelFamily("gpt-5.2-codex-xhigh")).toBe("gpt-5.2-codex");
 			});
+
+			it("should return gpt-5.2-codex for gpt-5.3-codex", () => {
+				expect(getModelFamily("gpt-5.3-codex")).toBe("gpt-5.2-codex");
+			});
+
+			it("should return gpt-5.2-codex for gpt-5.3-codex-spark", () => {
+				expect(getModelFamily("gpt-5.3-codex-spark")).toBe("gpt-5.2-codex");
+			});
 		});
 
 		describe("Codex Max family", () => {
@@ -90,6 +98,14 @@ describe("Codex Module", () => {
 
 			it("should return gpt-5.2 for gpt-5.2-high", () => {
 				expect(getModelFamily("gpt-5.2-high")).toBe("gpt-5.2");
+			});
+
+			it("should return gpt-5.2 for gpt-5.4", () => {
+				expect(getModelFamily("gpt-5.4")).toBe("gpt-5.2");
+			});
+
+			it("should return gpt-5.2 for gpt-5.4-xhigh", () => {
+				expect(getModelFamily("gpt-5.4-xhigh")).toBe("gpt-5.2");
 			});
 		});
 

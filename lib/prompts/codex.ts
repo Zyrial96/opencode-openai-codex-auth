@@ -55,6 +55,12 @@ const CACHE_FILES: Record<ModelFamily, string> = {
 export function getModelFamily(normalizedModel: string): ModelFamily {
 	// Order matters - check more specific patterns first
 	if (
+		normalizedModel.includes("gpt-5.3-codex") ||
+		normalizedModel.includes("gpt 5.3 codex")
+	) {
+		return "gpt-5.2-codex";
+	}
+	if (
 		normalizedModel.includes("gpt-5.2-codex") ||
 		normalizedModel.includes("gpt 5.2 codex")
 	) {
@@ -70,6 +76,12 @@ export function getModelFamily(normalizedModel: string): ModelFamily {
 		return "codex";
 	}
 	if (normalizedModel.includes("gpt-5.2")) {
+		return "gpt-5.2";
+	}
+	if (
+		normalizedModel.includes("gpt-5.4") ||
+		normalizedModel.includes("gpt 5.4")
+	) {
 		return "gpt-5.2";
 	}
 	return "gpt-5.1";

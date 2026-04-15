@@ -31,12 +31,12 @@ OpenCode v1.0.210+ introduced a **variants system** that allows defining reasoni
 
 | Config File | Model Families | Reasoning Variants | Total Models |
 |------------|----------------|-------------------|--------------|
-| `opencode-modern.json` | 6 | Built-in variants (low/medium/high/xhigh) | 6 base models with 19 total variants |
+| `opencode-modern.json` | 9 | Built-in variants (none/low/medium/high/xhigh) | 9 base models with 35 total variants |
 | `opencode-legacy.json` | 6 | Separate model entries | 20 individual model definitions |
 
-Both configs provide:
-- ✅ All supported GPT 5.2/5.1 variants: gpt-5.2, gpt-5.2-codex, gpt-5.1, gpt-5.1-codex, gpt-5.1-codex-max, gpt-5.1-codex-mini
-- ✅ Proper reasoning effort settings for each variant (including `xhigh` for Codex Max/5.2)
+The modern config provides:
+- ✅ All supported GPT 5.4/5.3/5.2/5.1 variants: gpt-5.4, gpt-5.3-codex, gpt-5.3-codex-spark, gpt-5.2, gpt-5.2-codex, gpt-5.1, gpt-5.1-codex, gpt-5.1-codex-max, gpt-5.1-codex-mini
+- ✅ Proper reasoning effort settings for each variant (including `xhigh` for GPT 5.4, GPT 5.3 Codex, Codex Max, and GPT 5.2)
 - ✅ Context limits (272k context / 128k output for all Codex families)
 - ✅ Required options: `store: false`, `include: ["reasoning.encrypted_content"]`
 - ✅ Image input support for all models
@@ -82,8 +82,11 @@ Both configs provide:
 
 ## Available Models
 
-Both configs provide access to the same model families:
+The modern config provides access to these model families:
 
+- **gpt-5.4** (none/low/medium/high/xhigh) - GPT 5.4 model with full reasoning support
+- **gpt-5.3-codex** (low/medium/high/xhigh) - GPT 5.3 Codex presets
+- **gpt-5.3-codex-spark** (low/medium/high/xhigh) - GPT 5.3 Codex Spark presets
 - **gpt-5.2** (none/low/medium/high/xhigh) - Latest GPT 5.2 model with full reasoning support
 - **gpt-5.2-codex** (low/medium/high/xhigh) - GPT 5.2 Codex presets
 - **gpt-5.1-codex-max** (low/medium/high/xhigh) - Codex Max presets
